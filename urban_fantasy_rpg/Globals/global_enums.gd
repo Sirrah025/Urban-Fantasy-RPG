@@ -1,0 +1,30 @@
+extends Node
+
+
+enum DamageType {
+	PHYSICAL,
+	RANGED,
+	FIRE,
+	ICE,
+	EARTH,
+	WIND,
+	POISON,
+	HEALING,
+	ARCANE
+}
+enum StatusEffect {
+	NONE,
+	FEAR,
+	RAGE,
+	SICK,
+	DAMAGEDOWN,
+	DEFENSEDOWN,
+	SPEEDDOWN,
+	EVASIONDOWN
+}
+enum Resistance {
+	WEAK,
+	STRONG,
+	IMMUNE,
+	ABSORB
+}

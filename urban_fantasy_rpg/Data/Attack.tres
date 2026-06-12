@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://f465bavrpwio"]
+
+[ext_resource type="Script" uid="uid://oygsqlvicthg" path="res://Systems/Skills/Skill.gd" id="1_53vll"]
+
+[resource]
+script = ExtResource("1_53vll")
+attack_power = 22
+accuracy = 95
+crit_chance = 5
+metadata/_custom_type_script = "uid://oygsqlvicthg"

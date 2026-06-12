@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://bjt7jbyurg576"]
+
+[ext_resource type="Script" uid="uid://cloadylj2uik" path="res://Systems/Combat/combat_controller.gd" id="1_3mrnv"]
+[ext_resource type="Script" uid="uid://dn0yl2lqld3d8" path="res://Systems/Combat/player_controller.gd" id="1_6ox75"]
+[ext_resource type="Script" uid="uid://dhp2tyayflff4" path="res://Systems/Combat/turn_counter.gd" id="2_4ousu"]
+[ext_resource type="Script" uid="uid://3crbput3acq5" path="res://Systems/Combat/turn_bars.gd" id="2_6koui"]
+[ext_resource type="Script" uid="uid://cysd6etmft4yh" path="res://Systems/Movement/camera_pivot.gd" id="3_dig14"]
+[ext_resource type="Script" uid="uid://bvf1wiqxqknee" path="res://Systems/Combat/player_target.gd" id="3_uurmw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6ox75"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_4ousu"]
+sky_material = SubResource("ProceduralSkyMaterial_6ox75")
+
+[sub_resource type="Environment" id="Environment_6koui"]
+background_mode = 2
+sky = SubResource("Sky_4ousu")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4ousu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ox75"]
+shading_mode = 2
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(1, 0.19607843, 1, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6koui"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3mrnv"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dig14"]
+radius = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_3mrnv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uurmw"]
+
+[node name="Prototype" type="Node3D" unique_id=1692343705]
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1716810713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2117074, 0)
+script = ExtResource("3_dig14")
+
+[node name="CameraArm" type="SpringArm3D" parent="CameraPivot" unique_id=346493383]
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/CameraArm" unique_id=1578119886]
+
+[node name="CombatController" type="Node" parent="." unique_id=50726336]
+script = ExtResource("1_3mrnv")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1515599211]
+environment = SubResource("Environment_6koui")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=69634012]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Scenery" type="Node3D" parent="." unique_id=1317149033]
+
+[node name="Floor" type="StaticBody3D" parent="Scenery" unique_id=2143257800]
+transform = Transform3D(126.49032, 0, 0, 0, 0.28109372, 0, 0, 0, 117.45679, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/Floor" unique_id=1307399096]
+shape = SubResource("BoxShape3D_4ousu")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Scenery/Floor" unique_id=1086355075]
+material = SubResource("StandardMaterial3D_6ox75")
+
+[node name="Entities" type="Node3D" parent="." unique_id=1480100778]
+unique_name_in_owner = true
+
+[node name="PlayerTest" type="CharacterBody3D" parent="Entities" unique_id=1153467507 groups=["combat_party"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4786005, 0)
+script = ExtResource("1_6ox75")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/PlayerTest" unique_id=1880091924]
+shape = SubResource("CapsuleShape3D_6koui")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/PlayerTest" unique_id=163220558]
+mesh = SubResource("CapsuleMesh_3mrnv")
+
+[node name="Player Target" type="Area3D" parent="Entities/PlayerTest" unique_id=122138310]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("3_uurmw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/PlayerTest/Player Target" unique_id=2059582021]
+shape = SubResource("SphereShape3D_dig14")
+
+[node name="Actions" type="Control" parent="Entities/PlayerTest" unique_id=654598612]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="ItemList" type="ItemList" parent="Entities/PlayerTest/Actions" unique_id=6195623]
+layout_mode = 0
+offset_left = -59.0
+offset_right = -19.0
+offset_bottom = 40.0
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Entities/PlayerTest" unique_id=301633044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73310685, 0)
+remote_path = NodePath("../../../CameraPivot")
+update_rotation = false
+update_scale = false
+
+[node name="EnemyTest" type="CharacterBody3D" parent="Entities" unique_id=1101719030 groups=["combat_enemy"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.069488, 0.8031223, 1.3560872)
+collision_layer = 9
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/EnemyTest" unique_id=1239768454]
+mesh = SubResource("BoxMesh_3mrnv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/EnemyTest" unique_id=206264644]
+shape = SubResource("BoxShape3D_uurmw")
+
+[node name="Battle UI" type="Control" parent="." unique_id=420911673]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Turn Bars" type="Control" parent="Battle UI" unique_id=1311552044]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_6koui")
+
+[node name="PlayerTurnBar" type="ProgressBar" parent="Battle UI/Turn Bars" unique_id=1572409937]
+modulate = Color(1, 0, 0.32941177, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -467.0
+offset_top = -258.0
+offset_right = 501.0
+offset_bottom = -231.0
+grow_horizontal = 2
+max_value = 10.0
+show_percentage = false
+script = ExtResource("2_4ousu")
+
+[connection signal="body_entered" from="Entities/PlayerTest/Player Target" to="Entities/PlayerTest/Player Target" method="_on_body_entered"]
+[connection signal="entity_turn_starts" from="Battle UI/Turn Bars/PlayerTurnBar" to="Entities/PlayerTest" method="entity_turn_starts"]
+[connection signal="entity_turn_starts" from="Battle UI/Turn Bars/PlayerTurnBar" to="Battle UI/Turn Bars" method="turn_starts"]
